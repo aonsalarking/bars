@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ursus Maritimus — Gentle Giants of the Ice</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            snow: '#FAFAFC',
+            glacier: '#E0F2FE',
+            ice: '#BAE6FD',
+            frost: '#38BDF8',
+            navy: '#0F172A',
+            charcoal: '#334155',
+          },
+          boxShadow: {
+            'soft': '0 20px 50px -12px rgba(15, 23, 42, 0.08)',
+            'glow': '0 0 25px rgba(56, 189, 248, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --bg-snow: #FAFAFC;
+      --glacier-blue: #E0F2FE;
+      --deep-navy: #0F172A;
+      --frosted-teal: #38BDF8;
+      --charcoal: #334155;
+    }
+
+    body {
+      background-color: var(--bg-snow);
+      color: var(--charcoal);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', serif;
+    }
+
+    /* Hand-drawn SVG Aesthetic Styling */
+    .sketch-stroke {
+      stroke: #0F172A;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sketch-soft {
+      stroke: #334155;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Gentle Floating & Breathing Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.2deg); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    @keyframes superPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.9); }
+      50% { transform: scale(1.25); box-shadow: 0 0 24px 8px rgba(56, 189, 248, 0.65); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-gentle {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    /* Interactive Hotspot Pins */
+    .hotspot-pin {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      border: 2.5px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 25;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+
+    .hotspot-pin::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #38BDF8;
+      animation: pulseRing 2.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+      pointer-events: none;
+    }
+
+    .hotspot-pin:hover,
+    .hotspot-pin:focus-visible {
+      transform: scale(1.18);
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      outline: none;
+    }
+
+    .hotspot-pin.discovered {
+      background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+    }
+
+    .hotspot-pin.discovered::before {
+      border-color: rgba(15, 23, 42, 0.35);
+    }
+
+    .hotspot-pin.highlight-all {
+      animation: superPulse 0.85s ease-in-out 3;
+    }
+
+    /* Glassmorphic Floating Popover */
+    .hotspot-popover {
+      position: fixed;
+      z-index: 60;
+      width: min(320px, calc(100vw - 32px));
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      padding: 18px 20px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hotspot-popover.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Expandable Fact Drawer in Adaptations */
+    .fact-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fact-drawer.open {
+      grid-template-rows: 1fr;
+    }
+
+    .fact-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Interactive Map Pin Pulse */
+    .map-bear-marker {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+    }
+    .map-bear-marker:hover {
+      transform: scale(1.16);
+    }
+
+    /* Custom Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BAE6FD;
+      border-radius: 999px;
+      border: 2px solid #FAFAFC;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-navy relative">
+
+  <!-- Background Decorative Hand-Drawn Paw Print Trail & Watermarks -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.07]">
+    <svg class="w-full h-full" viewBox="0 0 1440 2400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+      <!-- Meandering Hand-Drawn Paw Prints Down the Page -->
+      <g fill="#0F172A">
+        <!-- Paw 1 -->
+        <g transform="translate(120, 260) rotate(-18)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <!-- Paw 2 -->
+        <g transform="translate(185, 390) rotate(-8)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <!-- Paw 3 -->
+        <g transform="translate(135, 540) rotate(-22)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <!-- Right Side Trail Lower Down -->
+        <g transform="translate(1260, 980) rotate(14)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <g transform="translate(1210, 1130) rotate(24)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <g transform="translate(1280, 1290) rotate(10)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <!-- Left Side Trail Near Timeline -->
+        <g transform="translate(95, 1780) rotate(-15)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+        <g transform="translate(155, 1930) rotate(-5)">
+          <ellipse cx="22" cy="28" rx="14" ry="11"/>
+          <circle cx="8" cy="12" r="4.5"/><circle cx="17" cy="8" r="4.8"/><circle cx="27" cy="8" r="4.8"/><circle cx="36" cy="13" r="4.5"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 1. STICKY FROSTED-GLASS NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-sky-100/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <!-- Custom Hand-Drawn Polar Bear Face Logo -->
+      <a href="#overview" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-glacier/70 border border-sky-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cute Hand-Drawn Polar Bear Face -->
+            <circle cx="13" cy="14" r="5.5" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+            <circle cx="13" cy="14" r="2.2" fill="#BAE6FD"/>
+            <circle cx="35" cy="14" r="5.5" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+            <circle cx="35" cy="14" r="2.2" fill="#BAE6FD"/>
+            <path d="M10 26C10 17.5 16 12 24 12C32 12 38 17.5 38 26C38 33.5 32.5 38 24 38C15.5 38 10 33.5 10 26Z" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+            <!-- Rosy Cheeks -->
+            <ellipse cx="15.5" cy="27.5" rx="2.8" ry="1.6" fill="#FDA4AF" opacity="0.55"/>
+            <ellipse cx="32.5" cy="27.5" rx="2.8" ry="1.6" fill="#FDA4AF" opacity="0.55"/>
+            <!-- Eyes -->
+            <circle cx="18.5" cy="23.5" r="1.7" fill="#0F172A"/>
+            <circle cx="29.5" cy="23.5" r="1.7" fill="#0F172A"/>
+            <!-- Snout & Nose -->
+            <ellipse cx="24" cy="29.5" rx="5.5" ry="4.2" fill="#F0F9FF"/>
+            <path d="M21.8 27.5C21.8 26.5 26.2 26.5 26.2 27.5C26.2 28.8 24.8 30 24 30C23.2 30 21.8 28.8 21.8 27.5Z" fill="#0F172A"/>
+            <path d="M24 30V32.2M22 32.2C22.8 33.2 25.2 33.2 26 32.2" class="sketch-stroke" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-editorial font-semibold text-lg sm:text-xl text-navy tracking-tight block leading-none">Ursus Maritimus</span>
+          <span class="text-[11px] font-medium uppercase tracking-widest text-sky-600">Arctic Field Journal</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal">
+        <a href="#overview" class="hover:text-sky-600 transition-colors">Overview</a>
+        <a href="#adaptations" class="hover:text-sky-600 transition-colors">Adaptations</a>
+        <a href="#habitat" class="hover:text-sky-600 transition-colors">Arctic Habitat</a>
+        <a href="#conservation" class="hover:text-sky-600 transition-colors">Conservation</a>
+        <a href="#take-action" class="hover:text-sky-600 transition-colors">Take Action</a>
+      </nav>
+
+      <!-- Right Actions: Discovery Tracker + Support CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button id="discoveryPillBtn" type="button" title="Click hotspots on the polar bear illustrations to discover facts!" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-glacier/80 border border-sky-200 text-xs font-semibold text-navy hover:bg-sky-100 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-frost animate-ping"></span>
+          <span>Facts Found: <strong id="foundCounter" class="text-sky-700">0</strong> / 6</span>
+        </button>
+
+        <button type="button" onclick="openAdoptModal()" class="px-4 sm:px-5 py-2.5 rounded-full bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-sky-900 active:scale-95 transition-all shadow-sm hover:shadow-md">
+          Support Conservation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="overview" class="relative pt-10 pb-24 sm:pt-16 sm:pb-32 overflow-hidden bg-gradient-to-b from-glacier/70 via-sky-50/60 to-snow">
+    <!-- Subtle Falling Snow Particles Canvas -->
+    <canvas id="snowCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+
+    <!-- Soft Decorative Background Hand-Drawn Bear Silhouette Watermark -->
+    <div aria-hidden="true" class="pointer-events-none absolute -left-16 top-20 w-72 h-72 opacity-[0.06] animate-float-slow hidden lg:block">
+      <svg viewBox="0 0 200 200" fill="none">
+        <path d="M35 130C35 90 65 65 105 65C145 65 170 92 170 130C170 155 150 165 105 165C60 165 35 155 35 130Z" stroke="#0F172A" stroke-width="4"/>
+        <circle cx="65" cy="72" r="14" stroke="#0F172A" stroke-width="4"/>
+        <circle cx="140" cy="72" r="14" stroke="#0F172A" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-200/80 shadow-sm mb-6">
+            <span class="text-sky-500 text-sm">❄</span>
+            <span class="text-xs font-semibold tracking-wide uppercase text-navy">Arctic Marine Mammal • Vulnerable</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-navy tracking-tight leading-[1.1] mb-6">
+            Gentle Giants <br class="hidden sm:inline" />
+            <span class="italic font-normal text-sky-700">of the Sea Ice</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/90 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+            Meet <em>Ursus maritimus</em>—the Arctic’s largest land carnivore and an extraordinary marine navigator. Built for sub-zero oceans, their survival tells the living story of our planet’s frozen north.
+          </p>
+
+          <!-- Two Rounded CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <a href="#adaptations" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-navy text-white font-semibold text-sm hover:bg-slate-800 transition-all shadow-soft hover:-translate-y-0.5 text-center">
+              Explore the Bears
+            </a>
+            <button id="pulseHotspotsBtn" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-navy border border-sky-200 font-semibold text-sm hover:bg-glacier/50 transition-all shadow-sm flex items-center justify-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-frost"></span>
+              Tap the Bear Hotspots
+            </button>
+          </div>
+
+          <!-- Mobile Discovery Counter Pill -->
+          <div class="sm:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sky-200 text-xs font-semibold text-navy shadow-sm">
+            <span>Interactive Facts Discovered: <strong id="foundCounterMobile" class="text-sky-600">0</strong> / 6</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Hand-Drawn Hero Polar Bear Centerpiece -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-lg sm:max-w-xl bg-white/60 backdrop-blur-md rounded-[28px] border border-white shadow-soft p-4 sm:p-6">
+            <!-- Helper Prompt Badge -->
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-2 px-2">
+              <span class="font-medium flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-sky-400"></span>
+                Interactive Sketch: Click pins to inspect
+              </span>
+              <span class="font-editorial italic text-sky-700">Fig. 01 — Adult Male</span>
+            </div>
+
+            <!-- Interactive SVG Container with Positioned Hotspots -->
+            <div class="relative w-full aspect-[4/3] select-none">
+              <!-- Featured Hand-Drawn Polar Bear on an Ice Floe SVG -->
+              <svg class="w-full h-full animate-float-gentle" viewBox="0 0 600 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Soft Watercolor Sky Halo -->
+                <circle cx="310" cy="210" r="165" fill="#E0F2FE" opacity="0.55"/>
+                <circle cx="240" cy="175" r="110" fill="#BAE6FD" opacity="0.35"/>
+
+                <!-- Delicate Hand-Drawn Snowflakes & Stars -->
+                <g stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.75">
+                  <path d="M105 90V106M97 98H113M100 93L110 103M110 93L100 103"/>
+                  <path d="M495 110V124M488 117H502"/>
+                  <circle cx="470" cy="78" r="2.5" fill="#38BDF8"/>
+                  <circle cx="145" cy="150" r="2" fill="#38BDF8"/>
+                  <circle cx="515" cy="180" r="3" fill="#BAE6FD"/>
+                </g>
+
+                <!-- Floating Glacial Ice Floe -->
+                <path d="M68 345C95 328 190 322 315 322C440 322 520 330 542 348C556 360 532 384 480 392C395 405 215 405 125 390C76 382 52 356 68 345Z" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.5"/>
+                <!-- Ice Floe 3D Rim & Water Ripples -->
+                <path d="M84 366C165 380 430 382 524 364" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+                <path d="M52 394C115 412 220 416 320 414" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                <path d="M365 412C435 412 505 404 552 390" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+                <!-- CUTE HAND-DRAWN POLAR BEAR (Seated & Looking Friendly) -->
+                <!-- Back Leg / Hip -->
+                <path d="M345 265C392 268 422 296 418 332C415 348 395 354 365 354H332" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.8"/>
+                <!-- Cute Little Tail -->
+                <path d="M416 306C428 302 434 312 424 320" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.6"/>
+
+                <!-- Main Fluffy Body -->
+                <path d="M185 210C182 162 218 135 275 138C342 142 385 188 382 258C380 315 348 354 285 354H205" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.8"/>
+
+                <!-- Soft Watercolor Belly & Fur Shading -->
+                <path d="M225 230C255 225 315 245 330 315C334 334 315 348 282 348H225" fill="#F0F9FF"/>
+                <!-- Hand-Drawn Fur Texture Tuft Lines -->
+                <path d="M285 178C292 183 297 181 302 177" class="sketch-soft" stroke-width="1.8"/>
+                <path d="M315 215C322 220 328 218 333 214" class="sketch-soft" stroke-width="1.8"/>
+                <path d="M265 242C272 246 278 245 282 241" class="sketch-soft" stroke-width="1.8"/>
+
+                <!-- Front Left Leg & Oversized Snowshoe Paw -->
+                <path d="M192 228C184 268 182 315 185 344C186 354 162 356 156 346C150 336 164 328 176 328" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.8"/>
+                <!-- Front Right Leg & Big Paw Resting Forward -->
+                <path d="M236 235C236 278 234 322 232 346C231 356 202 358 196 348C190 338 205 329 220 330" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.8"/>
+                <!-- Cute Toe Lines on Front Paws -->
+                <path d="M204 353V346M213 354V347M164 352V346" class="sketch-stroke" stroke-width="1.8"/>
+
+                <!-- Bear Head & Neck -->
+                <!-- Far Ear -->
+                <circle cx="174" cy="116" r="14" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.6"/>
+                <circle cx="174" cy="116" r="6" fill="#E0F2FE"/>
+
+                <!-- Head Contour -->
+                <path d="M188 195C165 188 148 175 132 172C116 169 108 158 114 146C120 135 138 130 154 124C168 106 195 98 222 106C246 113 262 136 258 166" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.8"/>
+
+                <!-- Near Ear -->
+                <path d="M214 114C214 102 232 100 236 112C239 120 232 127 224 126" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.6"/>
+                <circle cx="225" cy="115" r="4.5" fill="#BAE6FD"/>
+
+                <!-- Cute Rosy Cheek -->
+                <ellipse cx="164" cy="156" rx="9" ry="5.5" fill="#FDA4AF" opacity="0.55"/>
+
+                <!-- Expressive Eye with Catchlight -->
+                <circle cx="166" cy="141" r="4.5" fill="#0F172A"/>
+                <circle cx="167.5" cy="139.5" r="1.5" fill="#FFFFFF"/>
+
+                <!-- Signature Black Polar Bear Nose -->
+                <path d="M112 148C112 143 122 142 124 147C125 151 120 155 116 155C113 155 112 151 112 148Z" fill="#0F172A"/>
+                <!-- Gentle Smile Line -->
+                <path d="M118 155C122 162 133 163 140 158" class="sketch-stroke" stroke-width="2.2"/>
+
+                <!-- Subtle Scarf / Scientific Collar Tag Detail (Minimalist Aesthetic) -->
+                <path d="M184 192C206 205 236 202 254 186" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="204" cy="201" r="5" fill="#0F172A"/>
+              </svg>
+
+              <!-- HOTSPOT 1: Black Nose -->
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 31%; left: 17%;"
+                data-hotspot-id="nose"
+                aria-label="Inspect Polar Bear Sense of Smell"
+              >
+                <span class="text-xs font-bold">+</span>
+              </button>
+
+              <!-- HOTSPOT 2: Hollow Translucent Fur -->
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 41%; left: 50%;"
+                data-hotspot-id="fur"
+                aria-label="Inspect Polar Bear Fur and Black Skin"
+              >
+                <span class="text-xs font-bold">+</span>
+              </button>
+
+              <!-- HOTSPOT 3: Oversized Snowshoe Paws -->
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 73%; left: 32%;"
+                data-hotspot-id="paws"
+                aria-label="Inspect Polar Bear Oversized Paws"
+              >
+                <span class="text-xs font-bold">+</span>
+              </button>
+
+              <!-- HOTSPOT 4: Small Rounded Ears -->
+              <button
+                type="button"
+                class="hotspot-pin"
+                style="top: 22%; left: 37%;"
+                data-hotspot-id="ears"
+                aria-label="Inspect Polar Bear Heat-Saving Ears"
+              >
+                <span class="text-xs font-bold">+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FLOATING KEY STATISTICS BAR (With Cute Sleeping Polar Bear Curled on Top!) -->
+  <section class="relative z-20 -mt-12 sm:-mt-16 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto relative">
+
+      <!-- Hand-Drawn Sleeping Polar Bear Resting Along the Top Right Edge -->
+      <div class="relative flex justify-end pr-6 sm:pr-14 -mb-4 sm:-mb-5 z-20">
+        <div class="relative w-44 sm:w-56 h-24 sm:h-28 select-none">
+          <svg class="w-full h-full" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Little Zzz Sleep Doodles -->
+            <text x="42" y="34" fill="#38BDF8" font-family="Fraunces, serif" font-style="italic" font-size="14" font-weight="600">z</text>
+            <text x="28" y="22" fill="#0284C7" font-family="Fraunces, serif" font-style="italic" font-size="18" font-weight="600">z</text>
+            <!-- Curled Sleeping Bear Body -->
+            <path d="M36 96C36 62 74 42 126 42C176 42 208 64 208 96C208 104 195 106 180 106H58C44 106 36 103 36 96Z" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.5"/>
+            <!-- Soft Shading -->
+            <path d="M75 96C95 72 155 72 178 96" fill="#E0F2FE" opacity="0.6"/>
+            <!-- Cute Fluffy Tail -->
+            <circle cx="209" cy="84" r="9" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.4"/>
+            <!-- Sleeping Head Resting on Paw -->
+            <path d="M44 96C32 96 24 88 26 77C28 66 42 60 56 62C68 64 78 73 76 86" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.5"/>
+            <!-- Ear -->
+            <circle cx="62" cy="61" r="7" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.3"/>
+            <!-- Closed Peaceful Eye -->
+            <path d="M40 78C43 81 48 81 51 78" class="sketch-stroke" stroke-width="2"/>
+            <!-- Tiny Black Nose -->
+            <circle cx="27" cy="81" r="3.5" fill="#0F172A"/>
+            <!-- Rosy Cheek -->
+            <ellipse cx="47" cy="85" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.6"/>
+            <!-- Tucked Front Paw -->
+            <path d="M54 96C64 90 80 91 86 98" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.4"/>
+          </svg>
+
+          <!-- HOTSPOT 5: Sleeping Bear / Blubber & Energy Conservation -->
+          <button
+            type="button"
+            class="hotspot-pin"
+            style="top: 38%; left: 52%;"
+            data-hotspot-id="sleep"
+            aria-label="Inspect How Polar Bears Conserve Energy"
+          >
+            <span class="text-xs font-bold">+</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Glassmorphic Metric Card -->
+      <div class="reveal-on-scroll bg-white/95 backdrop-blur-xl rounded-[24px] border border-sky-100 shadow-soft p-6 sm:p-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-sky-100">
+          <!-- Stat 1 -->
+          <div class="pt-4 sm:pt-0 sm:px-4 first:pt-0 first:pl-0 text-center sm:text-left">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sky-600 mb-1.5">Wild Population</span>
+            <div class="font-editorial text-3xl sm:text-4xl font-semibold text-navy mb-1">~26,000</div>
+            <p class="text-xs sm:text-sm text-slate-500">Estimated polar bears remaining across the circumpolar Arctic.</p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="pt-6 sm:pt-0 sm:px-6 text-center sm:text-left">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sky-600 mb-1.5">Apex Scale</span>
+            <div class="font-editorial text-3xl sm:text-4xl font-semibold text-navy mb-1">1,500 <span class="text-xl font-normal">lbs</span></div>
+            <p class="text-xs sm:text-sm text-slate-500">Maximum weight of an adult male, standing up to 10 ft tall.</p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="pt-6 sm:pt-0 sm:px-6 text-center sm:text-left">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sky-600 mb-1.5">Global Range</span>
+            <div class="font-editorial text-3xl sm:text-4xl font-semibold text-navy mb-1">19 <span class="text-xl font-normal">Groups</span></div>
+            <p class="text-xs sm:text-sm text-slate-500">Distinct subpopulations spanning 5 Arctic nations.</p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="pt-6 sm:pt-0 sm:pl-6 text-center sm:text-left">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-600 mb-1.5">Climate Outlook</span>
+            <div class="font-editorial text-3xl sm:text-4xl font-semibold text-navy mb-1">-30%</div>
+            <p class="text-xs sm:text-sm text-slate-500">Projected population decline by 2050 if sea ice loss continues.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BIOLOGY & ADAPTATIONS GRID -->
+  <section id="adaptations" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-600 block mb-2">Evolutionary Mastery</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mb-4">
+          Engineered for -40°F
+        </h2>
+        <p class="text-charcoal/85 text-base sm:text-lg">
+          Every inch of a polar bear is a masterclass in thermal insulation and aquatic agility. Tap any card below to uncover hidden biological secrets.
+        </p>
+      </div>
+
+      <!-- 3 Aesthetic Adaptation Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+        <!-- Card 1: Hollow Translucent Fur & Black Skin -->
+        <article class="reveal-on-scroll bg-white rounded-[24px] border border-sky-100/90 shadow-soft p-7 sm:p-8 flex flex-col justify-between hover:border-sky-300 transition-all group">
+          <div>
+            <!-- Custom Hand-Drawn SVG Icon -->
+            <div class="w-16 h-16 rounded-2xl bg-glacier/70 border border-sky-200 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="14" fill="#0F172A"/>
+                <path d="M14 32C15 22 20 14 24 10C28 14 33 22 34 32" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M19 34C20 26 22 19 24 15C26 19 28 26 29 34" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="24" cy="9" r="2.5" fill="#38BDF8"/>
+              </svg>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-semibold text-navy mb-3">
+              Hollow Fur &amp; Jet-Black Skin
+            </h3>
+            <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-6">
+              A polar bear’s coat isn’t actually white—each hair shaft is a hollow, pigment-free tube that scatters visible light while funneling warmth down to heat-absorbing black skin.
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onclick="toggleFactDrawer(this)"
+              aria-expanded="false"
+              class="w-full py-3 px-4 rounded-2xl bg-glacier/60 hover:bg-glacier text-navy text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors"
+            >
+              <span>Tap for Scientific Fun Fact</span>
+              <span class="drawer-icon text-sky-600 font-bold text-base transition-transform duration-300">+</span>
+            </button>
+            <div class="fact-drawer">
+              <div class="fact-drawer-inner">
+                <div class="pt-3.5 px-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-sky-100 mt-3">
+                  <strong class="text-navy">Invisible on Infrared:</strong> Because their outer guard hairs trap body heat so efficiently, polar bears emit almost no detectable heat signature—making them nearly invisible to thermal infrared cameras!
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: 4-Inch Blubber Layer -->
+        <article class="reveal-on-scroll bg-white rounded-[24px] border border-sky-100/90 shadow-soft p-7 sm:p-8 flex flex-col justify-between hover:border-sky-300 transition-all group">
+          <div>
+            <!-- Custom Hand-Drawn SVG Icon -->
+            <div class="w-16 h-16 rounded-2xl bg-glacier/70 border border-sky-200 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                <path d="M8 28C14 22 20 34 26 28C32 22 38 34 42 28" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M8 35C14 29 20 41 26 35C32 29 38 41 42 35" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M14 20C14 14 19 10 24 10C29 10 34 14 34 20C34 23 31 24 24 24C17 24 14 23 14 20Z" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+                <circle cx="20" cy="17" r="1.5" fill="#0F172A"/>
+                <circle cx="28" cy="17" r="1.5" fill="#0F172A"/>
+              </svg>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-semibold text-navy mb-3">
+              4-Inch Insulating Blubber
+            </h3>
+            <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-6">
+              Beneath their dense undercoat lies a thick 4.5-inch (11 cm) layer of adipose fat. It keeps them cozy in 28°F (-2°C) Arctic seawater and adds natural buoyancy during marathon swims.
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onclick="toggleFactDrawer(this)"
+              aria-expanded="false"
+              class="w-full py-3 px-4 rounded-2xl bg-glacier/60 hover:bg-glacier text-navy text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors"
+            >
+              <span>Tap for Scientific Fun Fact</span>
+              <span class="drawer-icon text-sky-600 font-bold text-base transition-transform duration-300">+</span>
+            </button>
+            <div class="fact-drawer">
+              <div class="fact-drawer-inner">
+                <div class="pt-3.5 px-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-sky-100 mt-3">
+                  <strong class="text-navy">Overheating Risk:</strong> Their insulation is so effective that polar bears rarely run—sprinting even short distances can cause them to overheat, so they prefer a steady 3.5 mph stroll.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: 12-Inch Snowshoe Paws -->
+        <article class="reveal-on-scroll bg-white rounded-[24px] border border-sky-100/90 shadow-soft p-7 sm:p-8 flex flex-col justify-between hover:border-sky-300 transition-all group">
+          <div>
+            <!-- Custom Hand-Drawn SVG Icon -->
+            <div class="w-16 h-16 rounded-2xl bg-glacier/70 border border-sky-200 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                <ellipse cx="24" cy="29" rx="11" ry="8.5" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+                <circle cx="13" cy="17" r="3.2" fill="#FFFFFF" class="sketch-stroke" stroke-width="2"/>
+                <circle cx="20" cy="13" r="3.4" fill="#FFFFFF" class="sketch-stroke" stroke-width="2"/>
+                <circle cx="28" cy="13" r="3.4" fill="#FFFFFF" class="sketch-stroke" stroke-width="2"/>
+                <circle cx="35" cy="17" r="3.2" fill="#FFFFFF" class="sketch-stroke" stroke-width="2"/>
+                <circle cx="24" cy="29" r="4" fill="#BAE6FD"/>
+              </svg>
+            </div>
+
+            <h3 class="font-editorial text-2xl font-semibold text-navy mb-3">
+              12-Inch Snowshoe Paws
+            </h3>
+            <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-6">
+              Measuring up to 30 cm across—roughly the size of a dinner plate—their front paws distribute weight evenly across thin ice and act as powerful webbed paddles in open water.
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onclick="toggleFactDrawer(this)"
+              aria-expanded="false"
+              class="w-full py-3 px-4 rounded-2xl bg-glacier/60 hover:bg-glacier text-navy text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors"
+            >
+              <span>Tap for Scientific Fun Fact</span>
+              <span class="drawer-icon text-sky-600 font-bold text-base transition-transform duration-300">+</span>
+            </button>
+            <div class="fact-drawer">
+              <div class="fact-drawer-inner">
+                <div class="pt-3.5 px-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-sky-100 mt-3">
+                  <strong class="text-navy">Built-In Ice Cleats:</strong> The black footpads are covered in tiny, rough dermal bumps called <em>papillae</em> that create suction-like friction so bears don’t slip on wet sea ice.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE ARCTIC HABITAT & RANGE EXPLORER -->
+  <section id="habitat" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-glacier/40 via-sky-50/70 to-snow border-y border-sky-100/80">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-600 block mb-2">Circumpolar Range</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy">
+            Life Across the Arctic Circle
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-charcoal/80 max-w-md">
+          Click any hand-drawn bear pin on the polar map—or select a region tab—to explore subpopulation data and seasonal sea-ice habits.
+        </p>
+      </div>
+
+      <!-- Region Quick Selector Pills (Mobile & Desktop Friendly) -->
+      <div class="flex flex-wrap gap-2.5 mb-8 reveal-on-scroll" role="tablist" aria-label="Arctic Regions">
+        <button type="button" class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm" data-region="canada">
+          🇨🇦 Canada (Hudson Bay &amp; High Arctic)
+        </button>
+        <button type="button" class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal border border-sky-200 hover:bg-glacier/50" data-region="alaska">
+          🇺🇸 Alaska (Beaufort &amp; Chukchi Seas)
+        </button>
+        <button type="button" class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal border border-sky-200 hover:bg-glacier/50" data-region="greenland">
+          🇬🇱 Greenland (East &amp; Kane Basin)
+        </button>
+        <button type="button" class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal border border-sky-200 hover:bg-glacier/50" data-region="norway">
+          🇳🇴 Norway (Svalbard Archipelago)
+        </button>
+        <button type="button" class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal border border-sky-200 hover:bg-glacier/50" data-region="russia">
+          🇷🇺 Russia (Kara &amp; Laptev Seas)
+        </button>
+      </div>
+
+      <!-- Split-Screen Interactive Polar Map & Detail Card -->
+      <div class="grid lg:grid-cols-12 gap-8 items-center reveal-on-scroll">
+        <!-- Left: Stylized Arctic Polar Projection SVG Map -->
+        <div class="lg:col-span-7 bg-white rounded-[28px] border border-sky-100 shadow-soft p-5 sm:p-8 relative">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+            <span class="font-semibold text-navy">North Pole Polar Projection</span>
+            <span>Tap a bear pin to inspect region</span>
+          </div>
+
+          <div class="w-full max-w-md mx-auto aspect-square relative">
+            <svg viewBox="0 0 420 420" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Arctic Ocean Concentric Rings -->
+              <circle cx="210" cy="210" r="195" fill="#E0F2FE" opacity="0.55" stroke="#BAE6FD" stroke-width="1.5"/>
+              <circle cx="210" cy="210" r="145" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="4 6"/>
+              <circle cx="210" cy="210" r="92" fill="#FFFFFF" opacity="0.7" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 4"/>
+
+              <!-- Stylized Hand-Drawn Landmasses Around the North Pole -->
+              <!-- Canada Archipelago (Bottom Left) -->
+              <path d="M55 245C78 232 115 240 135 268C152 292 145 335 112 355C80 374 42 335 38 292C35 268 42 252 55 245Z" fill="#F8FAFC" class="sketch-soft" stroke-width="2"/>
+              <path d="M122 232C136 226 152 234 150 248C148 260 130 262 122 250Z" fill="#F8FAFC" class="sketch-soft" stroke-width="1.8"/>
+
+              <!-- Alaska (Top Left) -->
+              <path d="M58 145C78 122 118 118 136 142C150 160 132 192 104 198C78 204 45 182 48 158Z" fill="#F8FAFC" class="sketch-soft" stroke-width="2"/>
+
+              <!-- Greenland (Bottom Right) -->
+              <path d="M188 272C212 264 246 278 254 312C262 346 234 382 204 378C178 374 168 325 174 294C177 281 181 275 188 272Z" fill="#F8FAFC" class="sketch-soft" stroke-width="2"/>
+
+              <!-- Norway / Svalbard (Right) -->
+              <path d="M276 218C294 210 318 220 316 238C314 254 288 258 276 244C268 234 268 222 276 218Z" fill="#F8FAFC" class="sketch-soft" stroke-width="2"/>
+              <path d="M312 268C338 260 368 278 362 306C356 332 322 336 306 312C296 296 300 274 312 268Z" fill="#F8FAFC" class="sketch-soft" stroke-width="1.8"/>
+
+              <!-- Russia / Siberia (Top Right) -->
+              <path d="M215 48C268 42 335 74 358 126C374 162 348 192 312 184C276 176 254 142 218 124C192 110 185 52 215 48Z" fill="#F8FAFC" class="sketch-soft" stroke-width="2"/>
+
+              <!-- North Pole Star -->
+              <circle cx="210" cy="210" r="4" fill="#0284C7"/>
+              <text x="210" y="198" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="700" letter-spacing="1">NORTH POLE</text>
+
+              <!-- CLICKABLE BEAR PINS ON MAP -->
+              <!-- 1. Canada Pin -->
+              <g class="map-bear-marker" data-region="canada" transform="translate(96, 294)">
+                <circle r="20" fill="#0F172A" class="pin-ring"/>
+                <circle cx="-8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="-3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <circle cx="3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <ellipse cx="0" cy="3.5" rx="3" ry="2" fill="#0F172A"/>
+              </g>
+
+              <!-- 2. Alaska Pin -->
+              <g class="map-bear-marker" data-region="alaska" transform="translate(95, 160)">
+                <circle r="20" fill="#38BDF8" class="pin-ring"/>
+                <circle cx="-8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="-3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <circle cx="3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <ellipse cx="0" cy="3.5" rx="3" ry="2" fill="#0F172A"/>
+              </g>
+
+              <!-- 3. Greenland Pin -->
+              <g class="map-bear-marker" data-region="greenland" transform="translate(212, 322)">
+                <circle r="20" fill="#38BDF8" class="pin-ring"/>
+                <circle cx="-8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="-3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <circle cx="3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <ellipse cx="0" cy="3.5" rx="3" ry="2" fill="#0F172A"/>
+              </g>
+
+              <!-- 4. Norway (Svalbard) Pin -->
+              <g class="map-bear-marker" data-region="norway" transform="translate(294, 232)">
+                <circle r="20" fill="#38BDF8" class="pin-ring"/>
+                <circle cx="-8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="-3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <circle cx="3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <ellipse cx="0" cy="3.5" rx="3" ry="2" fill="#0F172A"/>
+              </g>
+
+              <!-- 5. Russia Pin -->
+              <g class="map-bear-marker" data-region="russia" transform="translate(284, 114)">
+                <circle r="20" fill="#38BDF8" class="pin-ring"/>
+                <circle cx="-8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="8" cy="-8" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                <circle cx="-3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <circle cx="3.5" cy="-1" r="1.5" fill="#0F172A"/>
+                <ellipse cx="0" cy="3.5" rx="3" ry="2" fill="#0F172A"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right: Dynamic Region Detail Card -->
+        <div class="lg:col-span-5">
+          <div id="regionDetailCard" class="bg-white rounded-[28px] border border-sky-100 shadow-soft p-7 sm:p-9 transition-all">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span id="regionBadge" class="px-3.5 py-1 rounded-full bg-glacier text-sky-800 text-xs font-bold uppercase tracking-wider">
+                60% of Global Population
+              </span>
+              <span id="regionStatus" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                Active Monitoring
+              </span>
+            </div>
+
+            <h3 id="regionTitle" class="font-editorial text-2xl sm:text-3xl font-semibold text-navy mb-2">
+              Canada — Hudson Bay &amp; High Arctic
+            </h3>
+            <p id="regionSubtitle" class="text-xs font-semibold uppercase tracking-wider text-sky-600 mb-5">
+              13 of 19 Polar Bear Subpopulations
+            </p>
+
+            <p id="regionDescription" class="text-sm sm:text-base text-charcoal/90 leading-relaxed mb-6">
+              Home to roughly two-thirds of the world’s polar bears, Canada’s Arctic archipelago and Churchill, Manitoba ("Polar Bear Capital of the World") serve as vital maternity denning grounds and autumn staging areas as Hudson Bay freezes.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-5 border-t border-sky-100">
+              <div class="bg-snow rounded-2xl p-4 border border-sky-100/70">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Est. Bears</span>
+                <span id="regionPop" class="font-editorial text-xl font-semibold text-navy">~16,000</span>
+              </div>
+              <div class="bg-snow rounded-2xl p-4 border border-sky-100/70">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Key Behavior</span>
+                <span id="regionHabit" class="font-semibold text-xs sm:text-sm text-navy">Inland Snow Denning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONSERVATION & SEA-ICE TIMELINE (With Hand-Drawn Mother Bear & Cub!) -->
+  <section id="conservation" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-12 reveal-on-scroll">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-600 block mb-2">Sea-Ice Chronicle</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mb-4">
+            A Changing Frozen Horizon
+          </h2>
+          <p class="text-charcoal/85 text-base sm:text-lg leading-relaxed">
+            Polar bears rely on sea ice as a platform to hunt ringed and bearded seals. Explore four decades of Arctic ice trends alongside landmark international conservation victories.
+          </p>
+        </div>
+
+        <!-- Cute Hand-Drawn Mother Bear & Cub Illustration with Clickable Hotspot -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-72 sm:w-80 h-48 select-none bg-glacier/40 rounded-[24px] border border-sky-100 p-3">
+            <svg class="w-full h-full" viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ice Shelf Base -->
+              <path d="M22 162C85 152 235 152 298 164" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Mother Bear (Left/Center) -->
+              <path d="M55 158C52 110 82 78 134 80C178 82 204 114 202 158" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.5"/>
+              <!-- Mother Head -->
+              <path d="M78 112C64 110 52 102 44 98C36 94 35 84 44 79C53 74 66 72 78 66C92 58 112 62 118 78" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.5"/>
+              <circle cx="98" cy="64" r="8" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.3"/>
+              <circle cx="67" cy="83" r="3" fill="#0F172A"/>
+              <circle cx="42" cy="86" r="3.5" fill="#0F172A"/>
+              <ellipse cx="66" cy="93" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.55"/>
+
+              <!-- Cute Baby Cub Snuggling Beside Mother -->
+              <path d="M186 158C186 128 206 112 234 114C258 116 272 134 270 158" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.4"/>
+              <!-- Cub Head Looking Up at Mom -->
+              <circle cx="212" cy="112" r="21" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.4"/>
+              <circle cx="198" cy="95" r="6.5" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+              <circle cx="226" cy="95" r="6.5" fill="#FFFFFF" class="sketch-stroke" stroke-width="2.2"/>
+              <circle cx="204" cy="110" r="2.5" fill="#0F172A"/>
+              <circle cx="218" cy="110" r="2.5" fill="#0F172A"/>
+              <ellipse cx="211" cy="116" rx="3.2" ry="2.2" fill="#0F172A"/>
+              <ellipse cx="200" cy="118" rx="4" ry="2.2" fill="#FDA4AF" opacity="0.6"/>
+              <ellipse cx="222" cy="118" rx="4" ry="2.2" fill="#FDA4AF" opacity="0.6"/>
+
+              <!-- Tiny Floating Heart Between Mom & Cub -->
+              <path d="M154 78C154 74 160 72 162 76C164 72 170 74 170 78C170 83 162 88 162 88C162 88 154 83 154 78Z" fill="#FDA4AF"/>
+            </svg>
+
+            <!-- HOTSPOT 6: Mother & Cub Maternity Dens -->
+            <button
+              type="button"
+              class="hotspot-pin"
+              style="top: 48%; left: 66%;"
+              data-hotspot-id="cubs"
+              aria-label="Inspect Polar Bear Cubs and Maternity Dens"
+            >
+              <span class="text-xs font-bold">+</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Era Timeline Selector -->
+      <div class="reveal-on-scroll bg-white rounded-[28px] border border-sky-100 shadow-soft p-6 sm:p-10">
+        <!-- Era Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+          <button type="button" class="era-btn py-3.5 px-4 rounded-2xl text-left border transition-all bg-navy text-white border-navy shadow-sm" data-era="1980">
+            <span class="text-[11px] uppercase tracking-wider opacity-75 block">Baseline Era</span>
+            <span class="font-editorial text-xl sm:text-2xl font-semibold">1980s</span>
+          </button>
+          <button type="button" class="era-btn py-3.5 px-4 rounded-2xl text-left border transition-all bg-snow text-navy border-sky-100 hover:border-sky-300" data-era="2000">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Satellite Era</span>
+            <span class="font-editorial text-xl sm:text-2xl font-semibold">2000</span>
+          </button>
+          <button type="button" class="era-btn py-3.5 px-4 rounded-2xl text-left border transition-all bg-snow text-navy border-sky-100 hover:border-sky-300" data-era="2015">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Global Accord</span>
+            <span class="font-editorial text-xl sm:text-2xl font-semibold">2015</span>
+          </button>
+          <button type="button" class="era-btn py-3.5 px-4 rounded-2xl text-left border transition-all bg-snow text-navy border-sky-100 hover:border-sky-300" data-era="2026">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Action Frontier</span>
+            <span class="font-editorial text-xl sm:text-2xl font-semibold">2026+</span>
+          </button>
+        </div>
+
+        <!-- Era Content Display -->
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-glacier text-sky-800 text-xs font-bold mb-3" id="eraTag">
+              September Minimum Ice: ~7.5 Million km²
+            </div>
+            <h3 id="eraTitle" class="font-editorial text-2xl sm:text-3xl font-semibold text-navy mb-3">
+              Abundant Multi-Year Pack Ice &amp; Early Treaties
+            </h3>
+            <p id="eraDesc" class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+              Following the landmark 1973 Agreement on the Conservation of Polar Bears signed by all five Arctic range nations, commercial hunting ceased. Thick, multi-year sea ice spanned the Arctic basin year-round, supporting stable seal-hunting seasons.
+            </p>
+          </div>
+
+          <!-- Visual Sea-Ice Coverage Meter -->
+          <div class="md:col-span-5 bg-snow rounded-2xl border border-sky-100 p-6">
+            <div class="flex items-center justify-between text-xs font-semibold text-navy mb-2">
+              <span>Relative Summer Sea-Ice Extent</span>
+              <span id="eraPercent" class="text-sky-600 font-bold">100% Baseline</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-slate-200/80 overflow-hidden mb-4 p-0.5">
+              <div id="eraBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-navy transition-all duration-500" style="width: 100%;"></div>
+            </div>
+            <p id="eraMilestone" class="text-xs text-slate-500 leading-relaxed">
+              <strong class="text-navy">Conservation Milestone:</strong> All 5 Arctic Range States enforce strict habitat and harvest protections.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HOW TO HELP / ACTION CARDS -->
+  <section id="take-action" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-glacier/35 border-t border-sky-100">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-600 block mb-2">Stewardship</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mb-4">
+          Protect Their Frozen World
+        </h2>
+        <p class="text-charcoal/85 text-base sm:text-lg">
+          Even thousands of miles south of the Arctic Circle, everyday actions directly shape the future of polar sea ice.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Action Card 1: Symbolic Adoption -->
+        <div class="reveal-on-scroll bg-white rounded-[24px] border border-sky-100 shadow-soft p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-glacier text-sky-700 flex items-center justify-center font-editorial text-xl font-bold mb-5">
+              01
+            </div>
+            <h3 class="font-editorial text-2xl font-semibold text-navy mb-3">
+              Symbolically Adopt a Bear
+            </h3>
+            <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-6">
+              Support non-invasive GPS collar tracking, maternal den detection radar, and community coexistence patrols across Arctic coastal towns.
+            </p>
+          </div>
+          <button type="button" onclick="openAdoptModal()" class="w-full py-3.5 px-6 rounded-full bg-navy text-white font-semibold text-sm hover:bg-slate-800 transition-all shadow-sm">
+            Choose an Arctic Bear →
+          </button>
+        </div>
+
+        <!-- Action Card 2: Interactive Everyday Climate Habits Checklist -->
+        <div class="reveal-on-scroll bg-white rounded-[24px] border border-sky-100 shadow-soft p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-glacier text-sky-700 flex items-center justify-center font-editorial text-xl font-bold mb-5">
+              02
+            </div>
+            <h3 class="font-editorial text-2xl font-semibold text-navy mb-3">
+              Everyday Ice-Saving Habits
+            </h3>
+            <p class="text-sm text-charcoal/80 mb-4">
+              Check off pledges you commit to this month:
+            </p>
+            <div class="space-y-2.5 mb-6" id="habitsList">
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-snow border border-sky-100/80 cursor-pointer hover:bg-glacier/30 transition-colors">
+                <input type="checkbox" class="habit-check w-4 h-4 rounded text-sky-600 focus:ring-sky-400" />
+                <span class="text-xs sm:text-sm font-medium text-navy">Switch to LED &amp; unplug phantom power loads</span>
+              </label>
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-snow border border-sky-100/80 cursor-pointer hover:bg-glacier/30 transition-colors">
+                <input type="checkbox" class="habit-check w-4 h-4 rounded text-sky-600 focus:ring-sky-400" />
+                <span class="text-xs sm:text-sm font-medium text-navy">Walk, bike, or use transit twice a week</span>
+              </label>
+              <label class="flex items-center gap-3 p-2.5 rounded-xl bg-snow border border-sky-100/80 cursor-pointer hover:bg-glacier/30 transition-colors">
+                <input type="checkbox" class="habit-check w-4 h-4 rounded text-sky-600 focus:ring-sky-400" />
+                <span class="text-xs sm:text-sm font-medium text-navy">Support clean renewable energy policies</span>
+              </label>
+            </div>
+          </div>
+          <div class="text-xs font-semibold text-sky-700 bg-glacier/60 py-2.5 px-4 rounded-full text-center" id="habitStatus">
+            0 of 3 Arctic Pledges Active
+          </div>
+        </div>
+
+        <!-- Action Card 3: Arctic Dispatch Newsletter -->
+        <div class="reveal-on-scroll bg-navy text-white rounded-[24px] shadow-soft p-8 flex flex-col justify-between relative overflow-hidden">
+          <!-- Subtle Decorative Bear Corner Sketch -->
+          <svg aria-hidden="true" class="absolute -right-6 -bottom-6 w-36 h-36 opacity-10" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="65" r="38" stroke="#FFFFFF" stroke-width="4"/>
+            <circle cx="34" cy="34" r="12" stroke="#FFFFFF" stroke-width="4"/>
+            <circle cx="86" cy="34" r="12" stroke="#FFFFFF" stroke-width="4"/>
+          </svg>
+
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 text-frost flex items-center justify-center font-editorial text-xl font-bold mb-5">
+              03
+            </div>
+            <h3 class="font-editorial text-2xl font-semibold text-white mb-3">
+              Arctic Field Dispatch
+            </h3>
+            <p class="text-sm sm:text-base text-sky-100/85 leading-relaxed mb-6">
+              Receive monthly seasonal sea-ice reports, cub spring emergence stories, and wildlife photography directly in your inbox.
+            </p>
+          </div>
+
+          <form id="newsletterForm" class="relative z-10 space-y-3">
+            <label for="dispatchEmail" class="sr-only">Email address</label>
+            <input
+              id="dispatchEmail"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="w-full px-4 py-3.5 rounded-full bg-white/10 border border-white/20 text-white placeholder-sky-200/60 text-sm focus:outline-none focus:border-frost"
+            />
+            <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-frost text-navy font-bold text-sm hover:bg-sky-300 transition-colors">
+              Subscribe to Dispatch
+            </button>
+            <p id="newsletterFeedback" class="text-xs text-sky-200 text-center hidden pt-1"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DEEP OCEAN NAVY FOOTER WITH HAND-DRAWN POLAR BEARS ON ICE FLOES -->
+  <footer class="relative bg-navy text-sky-100 pt-8 pb-14 mt-12">
+    <!-- Scenic Hand-Drawn SVG Wave of Polar Bears Walking Across Ice Floes -->
+    <div class="w-full overflow-hidden -mt-20 sm:-mt-28 mb-8 pointer-events-none select-none">
+      <svg class="w-full h-24 sm:h-36" viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <!-- Ocean Wave Transition into Navy Footer -->
+        <path d="M0 95C240 65 480 125 720 95C960 65 1200 120 1440 88V160H0V95Z" fill="#0F172A"/>
+
+        <!-- Floating Iceberg 1 (Left) with Walking Polar Bear Silhouette -->
+        <path d="M180 104C215 94 310 94 345 106L330 120H195L180 104Z" fill="#E0F2FE"/>
+        <!-- Walking Bear 1 -->
+        <path d="M232 96C232 82 246 74 268 74C288 74 300 82 300 96H290V89H278V96H254V89H242V96H232Z" fill="#FFFFFF"/>
+        <circle cx="228" cy="83" r="7" fill="#FFFFFF"/>
+        <circle cx="233" cy="77" r="2.5" fill="#FFFFFF"/>
+
+        <!-- Floating Iceberg 2 (Center-Right) with Mother & Cub Walking -->
+        <path d="M960 100C1010 88 1140 88 1190 102L1170 118H980L960 100Z" fill="#E0F2FE"/>
+        <!-- Mother Walking -->
+        <path d="M1020 92C1020 77 1036 69 1060 69C1082 69 1096 77 1096 92H1085V84H1072V92H1045V84H1032V92H1020Z" fill="#FFFFFF"/>
+        <circle cx="1015" cy="78" r="7.5" fill="#FFFFFF"/>
+        <!-- Cub Following -->
+        <path d="M1112 92C1112 83 1122 78 1136 78C1148 78 1156 83 1156 92H1149V87H1141V92H1126V87H1119V92H1112Z" fill="#FFFFFF"/>
+        <circle cx="1109" cy="83" r="5" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-frost font-editorial font-bold">UM</span>
+            <span class="font-editorial text-xl font-semibold text-white">Ursus Maritimus</span>
+          </div>
+          <p class="text-sm text-sky-200/75 leading-relaxed max-w-sm">
+            An interactive wildlife education &amp; Arctic conservation showcase celebrating the resilience of polar bears and the frozen ecosystems they call home.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-frost mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-sky-200/80">
+            <li><a href="#overview" class="hover:text-white transition-colors">Species Overview</a></li>
+            <li><a href="#adaptations" class="hover:text-white transition-colors">Arctic Adaptations</a></li>
+            <li><a href="#habitat" class="hover:text-white transition-colors">Circumpolar Habitat</a></li>
+            <li><a href="#conservation" class="hover:text-white transition-colors">Sea-Ice Timeline</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-frost mb-4">Scientific References</h4>
+          <ul class="space-y-2.5 text-sm text-sky-200/80">
+            <li>IUCN/SSC Polar Bear Specialist Group (PBSG)</li>
+            <li>National Snow &amp; Ice Data Center (NSIDC)</li>
+            <li>Polar Bears International Research Archives</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sky-300/60">
+        <p>© 2026 Ursus Maritimus Editorial Project. Designed with love for the Arctic.</p>
+        <p>Click all 6 hand-drawn bear hotspots above to unlock full field researcher status.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING INTERACTIVE HOTSPOT POPOVER CARD -->
+  <div id="hotspotPopover" class="hotspot-popover" role="dialog" aria-modal="false" aria-labelledby="popoverTitle">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <span id="popoverBadge" class="px-2.5 py-0.5 rounded-full bg-glacier text-sky-800 text-[11px] font-bold uppercase tracking-wider">
+        Anatomy Fact
+      </span>
+      <button id="closePopoverBtn" type="button" aria-label="Close fact card" class="w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold transition-colors">
+        ✕
+      </button>
+    </div>
+    <h4 id="popoverTitle" class="font-editorial text-lg font-semibold text-navy mb-1.5">
+      Super-Powered Nose
+    </h4>
+    <p id="popoverText" class="text-xs sm:text-sm text-charcoal/90 leading-relaxed mb-3">
+      Polar bears can smell a seal breathing through 3 feet of solid ice from nearly a mile (1.6 km) away!
+    </p>
+    <div class="flex items-center justify-between text-[11px] font-semibold text-sky-700 pt-2 border-t border-sky-100">
+      <span id="popoverStat">Range: 1.6 km (1 mile)</span>
+      <span id="popoverProgress">1 / 6 Found</span>
+    </div>
+  </div>
+
+  <!-- SYMBOLIC ADOPTION MODAL -->
+  <div id="adoptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] border border-sky-100 shadow-2xl max-w-md w-full p-6 sm:p-8 relative animate-float-gentle" style="animation-iteration-count: 1; animation-duration: 0.3s;">
+      <button type="button" onclick="closeAdoptModal()" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center text-sm font-bold">
+        ✕
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-glacier text-sky-700 flex items-center justify-center mb-4">
+        <span class="text-2xl">🐻‍❄️</span>
+      </div>
+
+      <h3 class="font-editorial text-2xl font-semibold text-navy mb-2">
+        Symbolic Arctic Bear Adoption
+      </h3>
+      <p class="text-sm text-charcoal/80 mb-5">
+        Choose a bear profile below to generate your personalized Arctic Conservation Pledge Certificate.
+      </p>
+
+      <div class="space-y-2.5 mb-5" id="bearChoiceGroup">
+        <button type="button" class="bear-choice w-full p-3.5 rounded-2xl border-2 border-navy bg-glacier/40 text-left flex items-center justify-between" data-bear="Siku (Hudson Bay Cub)">
+          <div>
+            <span class="font-bold text-sm text-navy block">Siku — 1-Year-Old Cub</span>
+            <span class="text-xs text-slate-500">Western Hudson Bay • Learning to hunt on sea ice</span>
+          </div>
+          <span class="text-xs font-bold text-sky-700">Selected</span>
+        </button>
+
+        <button type="button" class="bear-choice w-full p-3.5 rounded-2xl border border-sky-200 bg-white hover:bg-snow text-left flex items-center justify-between" data-bear="Freya (Svalbard Mother)">
+          <div>
+            <span class="font-bold text-sm text-navy block">Freya — Svalbard Mother</span>
+            <span class="text-xs text-slate-500">Norwegian High Arctic • GPS collar research partner</span>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Select</span>
+        </button>
+      </div>
+
+      <button id="confirmAdoptBtn" type="button" class="w-full py-3.5 px-6 rounded-full bg-navy text-white font-semibold text-sm hover:bg-slate-800 transition-colors">
+        Pledge Support for Siku
+      </button>
+
+      <div id="adoptConfirmation" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm text-center">
+        🎉 <strong>Thank you, Arctic Guardian!</strong> Your symbolic pledge for <span id="adoptedBearName" class="font-bold">Siku</span> has been recorded.
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: Interactive Hotspots, Map, Timeline, Snow Particles & Modals -->
+  <script>
+    // ==========================================
+    // 1. INTERACTIVE HOTSPOTS DATA & LOGIC
+    // ==========================================
+    const hotspotData = {
+      nose: {
+        badge: 'Sensory Superpower',
+        title: '1-Mile Arctic Nose',
+        text: 'Polar bears possess one of the sharpest senses of smell in the animal kingdom—capable of detecting a ringed seal’s breathing hole beneath 3 feet of solid ice from nearly a mile away.',
+        stat: 'Detection Range: 1.6 km'
+      },
+      fur: {
+        badge: 'Optical Illusion',
+        title: 'Hollow Clear Fur & Black Skin',
+        text: 'Each hair shaft is hollow and transparent, scattering sunlight to look crisp white while trapping warmth against jet-black skin underneath.',
+        stat: 'Skin Color: Jet Black'
+      },
+      paws: {
+        badge: 'All-Terrain Design',
+        title: '12-Inch Snowshoe Paws',
+        text: 'Wide front paws act like natural snowshoes on thin ice and webbed oars in water, while tiny bumps (papillae) prevent slipping.',
+        stat: 'Swim Speed: Up to 6 mph'
+      },
+      ears: {
+        badge: 'Heat Conservation',
+        title: 'Compact Rounded Ears',
+        text: 'Unlike grizzly bears, polar bears have small, furry, rounded ears and a short tail to minimize surface area and prevent heat loss in sub-zero gales.',
+        stat: 'Cold Tolerance: -50°F'
+      },
+      sleep: {
+        badge: 'Energy Mastery',
+        title: 'Walking Hibernation Mode',
+        text: 'Outside of pregnant mothers in snow dens, polar bears don’t truly hibernate—instead, they curl into tight snow-sheltered balls to conserve energy during blizzards.',
+        stat: 'Blubber Layer: 4.5 inches'
+      },
+      cubs: {
+        badge: 'Maternal Care',
+        title: 'Tiny 1.3-lb Newborn Cubs',
+        text: 'Born blind and helpless in cozy snow dens between November and January, cubs weigh just 1.3 lbs—smaller than a guinea pig—and stay with mom for 2.5 years.',
+        stat: 'Milk Fat Content: ~31%'
+      }
+    };
+
+    const discoveredSet = new Set();
+    let activePinEl = null;
+
+    const popover = document.getElementById('hotspotPopover');
+    const popoverBadge = document.getElementById('popoverBadge');
+    const popoverTitle = document.getElementById('popoverTitle');
+    const popoverText = document.getElementById('popoverText');
+    const popoverStat = document.getElementById('popoverStat');
+    const popoverProgress = document.getElementById('popoverProgress');
+    const closePopoverBtn = document.getElementById('closePopoverBtn');
+
+    function updateDiscoveryCounters() {
+      const count = discoveredSet.size;
+      const desktopCounter = document.getElementById('foundCounter');
+      const mobileCounter = document.getElementById('foundCounterMobile');
+      if (desktopCounter) desktopCounter.textContent = count;
+      if (mobileCounter) mobileCounter.textContent = count;
+      popoverProgress.textContent = `${count} / 6 Found`;
+    }
+
+    function positionPopoverNearPin(pinEl) {
+      if (!pinEl) return;
+      const rect = pinEl.getBoundingClientRect();
+      const popWidth = Math.min(320, window.innerWidth - 32);
+      const popHeight = popover.offsetHeight || 195;
+
+      // Center horizontally relative to pin, clamped safely inside viewport
+      let left = rect.left + rect.width / 2 - popWidth / 2;
+      left = Math.max(16, Math.min(left, window.innerWidth - popWidth - 16));
+
+      // Prefer placing above pin; if too close to top header, place below pin
+      let top = rect.top - popHeight - 14;
+      if (top < 84) {
+        top = rect.bottom + 14;
+      }
+      // Ensure it never clips off bottom
+      if (top + popHeight > window.innerHeight - 16) {
+        top = Math.max(84, window.innerHeight - popHeight - 16);
+      }
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    function openHotspot(pinEl) {
+      const id = pinEl.getAttribute('data-hotspot-id');
+      const data = hotspotData[id];
+      if (!data) return;
+
+      activePinEl = pinEl;
+      discoveredSet.add(id);
+      pinEl.classList.add('discovered');
+      updateDiscoveryCounters();
+
+      popoverBadge.textContent = data.badge;
+      popoverTitle.textContent = data.title;
+      popoverText.textContent = data.text;
+      popoverStat.textContent = data.stat;
+
+      popover.classList.add('active');
+      positionPopoverNearPin(pinEl);
+    }
+
+    function closeHotspot() {
+      popover.classList.remove('active');
+      activePinEl = null;
+    }
+
+    document.querySelectorAll('.hotspot-pin').forEach((pin) => {
+      pin.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activePinEl === pin && popover.classList.contains('active')) {
+          closeHotspot();
+        } else {
+          openHotspot(pin);
+        }
+      });
+    });
+
+    closePopoverBtn.addEventListener('click', closeHotspot);
+
+    // Close popover on outside click or Escape key
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('active') && !popover.contains(e.target)) {
+        closeHotspot();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHotspot();
+        closeAdoptModal();
+      }
+    });
+
+    // Reposition popover smoothly on scroll/resize
+    window.addEventListener('scroll', () => {
+      if (activePinEl && popover.classList.contains('active')) {
+        positionPopoverNearPin(activePinEl);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (activePinEl && popover.classList.contains('active')) {
+        positionPopoverNearPin(activePinEl);
+      }
+    });
+
+    // "Tap the Bear Hotspots" Hero Button triggers a gentle pulse on all pins
+    document.getElementById('pulseHotspotsBtn').addEventListener('click', () => {
+      const pins = document.querySelectorAll('.hotspot-pin');
+      pins.forEach((pin) => {
+        pin.classList.remove('highlight-all');
+        void pin.offsetWidth; // trigger reflow
+        pin.classList.add('highlight-all');
+      });
+      // Automatically open the first undiscovered pin (or nose pin)
+      const firstPin = document.querySelector('.hotspot-pin[data-hotspot-id="nose"]');
+      if (firstPin) openHotspot(firstPin);
+    });
+
+    // ==========================================
+    // 2. ADAPTATION CARDS EXPANDABLE DRAWERS
+    // ==========================================
+    function toggleFactDrawer(btn) {
+      const drawer = btn.nextElementSibling;
+      const icon = btn.querySelector('.drawer-icon');
+      const isOpen = drawer.classList.contains('open');
+
+      drawer.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      icon.textContent = isOpen ? '+' : '−';
+    }
+
+    // ==========================================
+    // 3. INTERACTIVE ARCTIC HABITAT MAP & TABS
+    // ==========================================
+    const regionInfo = {
+      canada: {
+        badge: '60% of Global Population',
+        status: 'Active Monitoring',
+        title: 'Canada — Hudson Bay & High Arctic',
+        subtitle: '13 of 19 Polar Bear Subpopulations',
+        desc: 'Home to roughly two-thirds of the world’s polar bears, Canada’s Arctic archipelago and Churchill, Manitoba ("Polar Bear Capital of the World") serve as vital maternity denning grounds and autumn staging areas as Hudson Bay freezes.',
+        pop: '~16,000',
+        habit: 'Inland Snow Denning'
+      },
+      alaska: {
+        badge: 'Southern & Chukchi Sea',
+        status: 'Sea-Ice Dependent',
+        title: 'Alaska — Beaufort & Chukchi Seas',
+        subtitle: '2 Shared Arctic Subpopulations',
+        desc: 'Alaskan polar bears roam across dynamic drifting pack ice north of Utqiaġvik (Barrow). Increasingly, pregnant females dig maternity dens directly on stable coastal landfast ice or barrier islands.',
+        pop: '~3,800',
+        habit: 'Pack-Ice Foraging'
+      },
+      greenland: {
+        badge: 'Glacial Fjord Pioneers',
+        status: 'Unique Subpopulation',
+        title: 'Greenland — East & Kane Basin',
+        subtitle: 'Freshwater Glacier Ice Adaptation',
+        desc: 'Scientists recently discovered a genetically distinct subpopulation in Southeast Greenland that hunts using freshwater ice mélange breaking off tidewater glaciers—surviving even when ocean sea ice melts.',
+        pop: '~3,500',
+        habit: 'Glacier-Front Hunting'
+      },
+      norway: {
+        badge: 'Barents Sea Sanctuary',
+        status: 'Protected Since 1973',
+        title: 'Norway — Svalbard Archipelago',
+        subtitle: 'High-Arctic Island Denning',
+        desc: 'In Svalbard—where polar bears outnumber human residents—strict environmental laws protect remote fjord maternity dens. Bears here frequently swim between islands in the Barents Sea.',
+        pop: '~2,650',
+        habit: 'Inter-Island Swimming'
+      },
+      russia: {
+        badge: 'Vast Siberian Shelf',
+        status: 'Wrangel Island Nursery',
+        title: 'Russia — Kara, Laptev & Chukchi',
+        subtitle: 'Highest Maternity Den Density',
+        desc: 'Russia’s Wrangel Island Nature Reserve hosts the highest density of ancestral polar bear maternity dens on Earth, earning it the nickname "the polar bear maternity ward."',
+        pop: '~3,200',
+        habit: 'High-Density Denning'
+      }
+    };
+
+    function selectRegion(regionKey) {
+      const info = regionInfo[regionKey];
+      if (!info) return;
+
+      // Update Region Tabs styling
+      document.querySelectorAll('.region-tab').forEach((tab) => {
+        const isSelected = tab.getAttribute('data-region') === regionKey;
+        tab.className = isSelected
+          ? 'region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm'
+          : 'region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal border border-sky-200 hover:bg-glacier/50';
+      });
+
+      // Update Map Bear Pin Ring Highlights
+      document.querySelectorAll('.map-bear-marker').forEach((marker) => {
+        const ring = marker.querySelector('.pin-ring');
+        if (marker.getAttribute('data-region') === regionKey) {
+          ring.setAttribute('fill', '#0F172A');
+        } else {
+          ring.setAttribute('fill', '#38BDF8');
+        }
+      });
+
+      // Update Detail Card Text
+      document.getElementById('regionBadge').textContent = info.badge;
+      document.getElementById('regionStatus').textContent = info.status;
+      document.getElementById('regionTitle').textContent = info.title;
+      document.getElementById('regionSubtitle').textContent = info.subtitle;
+      document.getElementById('regionDescription').textContent = info.desc;
+      document.getElementById('regionPop').textContent = info.pop;
+      document.getElementById('regionHabit').textContent = info.habit;
+    }
+
+    document.querySelectorAll('.region-tab, .map-bear-marker').forEach((el) => {
+      el.addEventListener('click', () => {
+        selectRegion(el.getAttribute('data-region'));
+      });
+    });
+
+    // ==========================================
+    // 4. CONSERVATION & SEA-ICE TIMELINE
+    // ==========================================
+    const timelineData = {
+      '1980': {
+        tag: 'September Minimum Ice: ~7.5 Million km²',
+        title: 'Abundant Multi-Year Pack Ice & Early Treaties',
+        desc: 'Following the landmark 1973 Agreement on the Conservation of Polar Bears signed by all five Arctic range nations, commercial hunting ceased. Thick, multi-year sea ice spanned the Arctic basin year-round, supporting stable seal-hunting seasons.',
+        percent: '100% Baseline',
+        width: '100%',
+        milestone: 'All 5 Arctic Range States enforce strict habitat and harvest protections.'
+      },
+      '2000': {
+        tag: 'September Minimum Ice: ~6.2 Million km²',
+        title: 'Satellite Telemetry & Earlier Spring Breakup',
+        desc: 'Biologists deploy lightweight satellite collars to map polar bear migration routes across thousands of miles. Data reveals Hudson Bay sea ice breaking up nearly two weeks earlier than in the 1980s.',
+        percent: '83% of Baseline',
+        width: '83%',
+        milestone: 'Satellite tracking unlocks the first circumpolar migration maps.'
+      },
+      '2015': {
+        tag: 'September Minimum Ice: ~4.6 Million km²',
+        title: 'Circumpolar Action Plan & Global Climate Accord',
+        desc: 'The five Arctic nations adopt the 10-year Circumpolar Action Plan for Polar Bears alongside the Paris Climate Agreement, linking global carbon reduction directly to preserving Arctic sea-ice habitats.',
+        percent: '61% of Baseline',
+        width: '61%',
+        milestone: '196 nations commit to limiting global warming to protect polar ecosystems.'
+      },
+      '2026': {
+        tag: 'AI Den Radar & Community Coexistence',
+        title: 'Next-Gen Conservation & Clean Energy Transition',
+        desc: 'Researchers use airborne synthetic aperture radar to detect hidden snow dens before winter industrial activity, while bear-safe food storage and early-warning radar keep Arctic towns and wandering bears safe.',
+        percent: '58% — Active Recovery Push',
+        width: '58%',
+        milestone: 'Non-invasive radar protects >95% of mapped maternity dens in sensitive zones.'
+      }
+    };
+
+    document.querySelectorAll('.era-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const era = btn.getAttribute('data-era');
+        const info = timelineData[era];
+        if (!info) return;
+
+        document.querySelectorAll('.era-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'era-btn py-3.5 px-4 rounded-2xl text-left border transition-all bg-navy text-white border-navy shadow-sm'
+            : 'era-btn py-3.5 px-4 rounded-2xl text-left border transition-all bg-snow text-navy border-sky-100 hover:border-sky-300';
+        });
+
+        document.getElementById('eraTag').textContent = info.tag;
+        document.getElementById('eraTitle').textContent = info.title;
+        document.getElementById('eraDesc').textContent = info.desc;
+        document.getElementById('eraPercent').textContent = info.percent;
+        document.getElementById('eraBar').style.width = info.width;
+        document.getElementById('eraMilestone').innerHTML = `<strong class="text-navy">Conservation Milestone:</strong> ${info.milestone}`;
+      });
+    });
+
+    // ==========================================
+    // 5. EVERYDAY HABITS CHECKLIST & NEWSLETTER
+    // ==========================================
+    const habitChecks = document.querySelectorAll('.habit-check');
+    const habitStatus = document.getElementById('habitStatus');
+
+    habitChecks.forEach((chk) => {
+      chk.addEventListener('change', () => {
+        const checkedCount = document.querySelectorAll('.habit-check:checked').length;
+        habitStatus.textContent = checkedCount === 3
+          ? '🌟 All 3 Arctic Pledges Active — Thank You!'
+          : `${checkedCount} of 3 Arctic Pledges Active`;
+      });
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('dispatchEmail');
+      const feedback = document.getElementById('newsletterFeedback');
+      if (input.value.trim()) {
+        feedback.textContent = `❄ Welcome aboard! Arctic Dispatches will be sent to ${input.value.trim()}.`;
+        feedback.classList.remove('hidden');
+        input.value = '';
+      }
+    });
+
+    // ==========================================
+    // 6. SYMBOLIC ADOPTION MODAL LOGIC
+    // ==========================================
+    const adoptModal = document.getElementById('adoptModal');
+    let selectedBearName = 'Siku (Hudson Bay Cub)';
+
+    function openAdoptModal() {
+      adoptModal.classList.remove('hidden');
+      adoptModal.classList.add('flex');
+      document.getElementById('adoptConfirmation').classList.add('hidden');
+    }
+
+    function closeAdoptModal() {
+      adoptModal.classList.add('hidden');
+      adoptModal.classList.remove('flex');
+    }
+
+    adoptModal.addEventListener('click', (e) => {
+      if (e.target === adoptModal) closeAdoptModal();
+    });
+
+    document.querySelectorAll('.bear-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedBearName = btn.getAttribute('data-bear');
+        document.querySelectorAll('.bear-choice').forEach((b) => {
+          const isSel = b === btn;
+          b.className = isSel
+            ? 'bear-choice w-full p-3.5 rounded-2xl border-2 border-navy bg-glacier/40 text-left flex items-center justify-between'
+            : 'bear-choice w-full p-3.5 rounded-2xl border border-sky-200 bg-white hover:bg-snow text-left flex items-center justify-between';
+          b.querySelector('span:last-child').textContent = isSel ? 'Selected' : 'Select';
+          b.querySelector('span:last-child').className = isSel ? 'text-xs font-bold text-sky-700' : 'text-xs font-semibold text-slate-400';
+        });
+        document.getElementById('confirmAdoptBtn').textContent = `Pledge Support for ${selectedBearName.split(' ')[0]}`;
+      });
+    });
+
+    document.getElementById('confirmAdoptBtn').addEventListener('click', () => {
+      document.getElementById('adoptedBearName').textContent = selectedBearName;
+      document.getElementById('adoptConfirmation').classList.remove('hidden');
+    });
+
+    // ==========================================
+    // 7. HERO DRIFTING SNOW PARTICLES CANVAS
+    // ==========================================
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnowCanvas() {
+      const parent = canvas.parentElement;
+      canvas.width = parent.offsetWidth;
+      canvas.height = parent.offsetHeight;
+    }
+
+    function initSnowflakes() {
+      flakes = [];
+      const count = Math.min(48, Math.floor(canvas.width / 26));
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.8 + 1.2,
+          speedY: Math.random() * 0.65 + 0.25,
+          drift: Math.random() * 0.5 - 0.25,
+          opacity: Math.random() * 0.5 + 0.35
+        });
+      }
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      flakes.forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.drift + Math.sin(f.y * 0.015) * 0.2;
+
+        if (f.y > canvas.height) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      });
+      requestAnimationFrame(animateSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeSnowCanvas();
+      initSnowflakes();
+    });
+
+    // ==========================================
+    // 8. SCROLL REVEAL OBSERVER & INIT
+    // ==========================================
+    window.addEventListener('load', () => {
+      resizeSnowCanvas();
+      initSnowflakes();
+      animateSnow();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
